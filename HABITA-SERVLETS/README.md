@@ -44,3 +44,11 @@ Consultar el documento Word correspondiente a la evidencia GA7-220501096-AA5-EV0
 
 ## Repositorio
 https://github.com/juan04davidmunoz-creator/HABTA/tree/ga7-220501096-aa5-ev03-servicios-web
+
+## Ejecutar con Docker
+
+1. Copia `.env.example` a `.env` y cambia `DB_PASSWORD`.
+2. Ejecuta `docker compose up -d`.
+3. Abre http://localhost:8080/HABITA/
+
+Para detenerlo: `docker compose down` (conserva los datos).

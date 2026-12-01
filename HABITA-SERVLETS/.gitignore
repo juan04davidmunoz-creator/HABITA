@@ -6,3 +6,6 @@ target/
 *.iml
 .env
 
+.vercel
+.env*
+!.env.example

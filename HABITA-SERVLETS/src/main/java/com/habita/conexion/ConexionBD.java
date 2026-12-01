@@ -13,7 +13,6 @@ public class ConexionBD {
 
     public static Connection conectar() throws SQLException {
 
-        // Cargar el controlador JDBC de PostgreSQL
         try {
             Class.forName("org.postgresql.Driver");
         } catch (ClassNotFoundException e) {
@@ -22,24 +21,23 @@ public class ConexionBD {
             );
         }
 
-        // Host, puerto y base de datos (por defecto, igual que antes)
         String host = env("DB_HOST", "localhost");
         String puerto = env("DB_PORT", "5432");
         String baseDatos = env("DB_NAME", "habita_db");
-        String url = "jdbc:postgresql://" + host + ":" + puerto + "/" + baseDatos;
+        String ssl = env("DB_SSLMODE", "disable");
 
-        // Obtener las credenciales del sistema
+        String url = "jdbc:postgresql://" + host + ":" + puerto
+                + "/" + baseDatos + "?sslmode=" + ssl;
+
         String usuario = System.getenv("HABITA_DB_USER");
         String clave = System.getenv("HABITA_DB_PASSWORD");
 
-        // Verificar que existan las credenciales
         if (usuario == null || clave == null) {
             throw new SQLException(
                 "Faltan las variables HABITA_DB_USER y HABITA_DB_PASSWORD."
             );
         }
 
-        // Establecer conexion con PostgreSQL
         return DriverManager.getConnection(url, usuario, clave);
     }
 }

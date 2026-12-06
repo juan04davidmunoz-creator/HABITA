@@ -4,8 +4,10 @@ info:
   description: Sistema de gestión y reservación de habitaciones.
   version: 1.0.0
 servers:
+  - url: https://habita-app-msby.onrender.com/HABITA
+    description: Servidor de producción (Render)
   - url: /HABITA
-    description: Servidor actual
+    description: Servidor local
 tags:
   - name: Habitaciones
   - name: Reservas
